@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo: Modo oscuro</title>
+
+  <style>
+    /* 1. Variables: la paleta del tema claro */
+    :root {
+      --bg: #f7f7fb;
+      --surface: #ffffff;
+      --text: #1e1b3a;
+      --primary: #6c5ce7;
+    }
+
+    /* 2. Tema oscuro: solo redefinimos las variables */
+    [data-theme="dark"] {
+      --bg: #0f0e17;
+      --surface: #1d1a36;
+      --text: #f2f1fa;
+    }
+
+    /* 3. Todo usa var(...), así que cambia solo */
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .card {
+      padding: 40px;
+      border-radius: 18px;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>modo oscuro</h1>
+    <p>cambia el tema y recarga la pagina se recuerda</p>
+    <button id="theme-toggle">🌙</button>
+  </div>
+
+  <script>
+    const boton = document.getElementById('theme-toggle');
+
+    // Pone el tema en <html>, cambia el icono y lo guarda
+    function aplicarTema(tema) {
+      document.documentElement.setAttribute('data-theme', tema);
+      boton.textContent = tema === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('tema', tema);
+    }
+
+    // Al cargar: usa el tema guardado, o 'light' si no hay ninguno
+    aplicarTema(localStorage.getItem('tema') || 'light');
+
+    // Al hacer clic: alterna entre claro y oscuro
+    boton.addEventListener('click', () => {
+      const actual = document.documentElement.getAttribute('data-theme');
+      aplicarTema(actual === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
